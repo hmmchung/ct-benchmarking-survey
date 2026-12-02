@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CT Benchmarking Surveys</title>
-<meta name="description" content="RSNA LLM Benchmarking Committee surveys: CT head, CT chest, and CT abdomen/pelvis.">
+<meta name="description" content="RSNA LLM Benchmarking Committee: take the CT surveys or view preliminary results.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,6 +18,9 @@
     --accent: #17283e;
     --accent-ink: #ffffff;
     --hover: #eaf0f7;
+    --need: #b4541f;
+    --need-bg: #fbeee4;
+    --need-line: #e8b48f;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -29,6 +32,9 @@
       --accent: #9fb9da;
       --accent-ink: #101a2a;
       --hover: #1f2731;
+      --need: #f0a273;
+      --need-bg: #2a1d15;
+      --need-line: #6b4126;
     }
   }
   * { box-sizing: border-box; }
@@ -60,9 +66,25 @@
     font-size: 30px;
     line-height: 1.2;
   }
-  .lede { margin: 0 0 32px; color: var(--muted); }
+  h2 {
+    margin: 40px 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .lede { margin: 0 0 24px; color: var(--muted); }
+  .callout {
+    margin: 0 0 20px;
+    padding: 14px 16px;
+    background: var(--need-bg);
+    border: 1px solid var(--need-line);
+    border-radius: 12px;
+  }
+  .callout strong { color: var(--need); }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  a.survey {
+  a.card {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -75,9 +97,13 @@
     text-decoration: none;
     transition: background .15s, border-color .15s;
   }
-  a.survey:hover, a.survey:focus-visible { background: var(--hover); border-color: var(--accent); }
-  a.survey:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  a.card.need { border: 2px solid var(--need); }
+  a.card:hover, a.card:focus-visible { background: var(--hover); border-color: var(--accent); }
+  a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .label { display: grid; gap: 2px; }
   .name { font-family: "Source Serif 4", Georgia, serif; font-size: 21px; font-weight: 600; }
+  .tag { font-size: 14px; font-weight: 600; color: var(--need); }
+  .sub { font-size: 14px; color: var(--muted); }
   .go {
     flex: none;
     display: inline-flex;
@@ -90,6 +116,7 @@
     font-size: 15px;
     font-weight: 600;
   }
+  .go.ghost { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
   footer { margin-top: 32px; font-size: 14px; color: var(--muted); }
 </style>
 </head>
@@ -97,12 +124,21 @@
 <main>
   <p class="eyebrow">RSNA LLM Benchmarking Committee</p>
   <h1>What should we benchmark on CT?</h1>
-  <p class="lede">Choose the survey for the exam type you'd like to weigh in on. You're welcome to fill in more than one.</p>
+  <p class="lede">Your input as a radiologist shapes how AI models for CT are evaluated. Each survey takes just a few minutes, and you're welcome to complete more than one.</p>
+
+  <h2>Take a survey</h2>
+  <p class="callout"><strong>Your voice is especially needed for CT Chest and CT Abdomen/Pelvis.</strong> These surveys need more responses so the results reflect radiologists' priorities. If you read these studies, please add your input.</p>
   <ul>
-    <li><a class="survey" href="https://ucsf.co1.qualtrics.com/jfe/form/SV_7VYWPtbcCsCw60u"><span class="name">CT Head</span><span class="go">Start <span aria-hidden="true">&rarr;</span></span></a></li>
-    <li><a class="survey" href="https://ucsf.co1.qualtrics.com/jfe/form/SV_6PwkhLXF6lapTqS"><span class="name">CT Chest</span><span class="go">Start <span aria-hidden="true">&rarr;</span></span></a></li>
-    <li><a class="survey" href="https://ucsf.co1.qualtrics.com/jfe/form/SV_ezgXdZxPrtQNBDU"><span class="name">CT Abdomen/Pelvis</span><span class="go">Start <span aria-hidden="true">&rarr;</span></span></a></li>
+    <li><a class="card need" href="https://ucsf.co1.qualtrics.com/jfe/form/SV_6PwkhLXF6lapTqS"><span class="label"><span class="name">CT Chest</span><span class="tag">More responses needed</span></span><span class="go">Start <span aria-hidden="true">&rarr;</span></span></a></li>
+    <li><a class="card need" href="https://ucsf.co1.qualtrics.com/jfe/form/SV_ezgXdZxPrtQNBDU"><span class="label"><span class="name">CT Abdomen/Pelvis</span><span class="tag">More responses needed</span></span><span class="go">Start <span aria-hidden="true">&rarr;</span></span></a></li>
+    <li><a class="card" href="https://ucsf.co1.qualtrics.com/jfe/form/SV_7VYWPtbcCsCw60u"><span class="label"><span class="name">CT Head</span></span><span class="go">Start <span aria-hidden="true">&rarr;</span></span></a></li>
   </ul>
+
+  <h2>See what colleagues are saying</h2>
+  <ul>
+    <li><a class="card" href="https://hmmchung.github.io/ct-benchmarking-survey/RSNA_CT_Benchmarking_Survey_Results.html"><span class="label"><span class="name">Preliminary results</span><span class="sub">Early findings from responses so far</span></span><span class="go ghost">View <span aria-hidden="true">&rarr;</span></span></a></li>
+  </ul>
+
   <footer>Thank you for sharing your expertise.</footer>
 </main>
 </body>
